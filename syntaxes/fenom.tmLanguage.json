@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Fenom",
+  "scopeName": "source.fenom",
+  "fileTypes": [
+    "fenom",
+    "fm",
+    "tpl"
+  ],
+  "patterns": [
+    {
+      "name": "comment.block.fenom",
+      "begin": "\\{\\*",
+      "end": "\\*\\}"
+    },
+    {
+      "name": "meta.tag.macro.fenom",
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#fenom-expression"
+        }
+      ]
+    },
+    {
+      "name": "text.html.fenom",
+      "match": "[^{}]+"
+    }
+  ],
+  "repository": {
+    "fenom-expression": {
+      "patterns": [
+        {
+          "name": "keyword.control.fenom",
+          "match": "\\b(if|elseif|else|foreach|foreachelse|set|var|include|insert|block|extends|parent|as|default|matches|not)\\b"
+        },
+        {
+          "name": "support.function.fenom",
+          "match": "\\b(is|isset|empty|true|false|null)\\b"
+        },
+        {
+          "name": "variable.other.fenom",
+          "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "string.quoted.fenom",
+          "match": "'(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "constant.numeric.fenom",
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.range.fenom",
+          "match": "\\b[0-9]+\\.\\.[0-9]+\\b"
+        },
+        {
+          "name": "meta.modifier.fenom",
+          "match": "\\|[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "keyword.operator.null-coalesce.fenom",
+          "match": "\\?\\?"
+        },
+        {
+          "name": "keyword.operator.ternary.fenom",
+          "match": "\\?:"
+        },
+        {
+          "name": "keyword.operator.safe-navigation.fenom",
+          "match": "\\?\\."
+        },
+        {
+          "name": "keyword.operator.safe-method-call.fenom",
+          "match": "\\?->"
+        },
+        {
+          "name": "keyword.operator.concat.fenom",
+          "match": "~"
+        },
+        {
+          "name": "keyword.operator.concat-sparse.fenom",
+          "match": "~~"
+        },
+        {
+          "name": "keyword.operator.concat-assign.fenom",
+          "match": "~="
+        },
+        {
+          "name": "keyword.operator.range.fenom",
+          "match": "\\.\\."
+        },
+        {
+          "name": "keyword.operator.accessor.fenom",
+          "match": "->|::"
+        },
+        {
+          "name": "keyword.operator.assignment.fenom",
+          "match": "(?:\\+|-|\\*|\\/|%|\\^|&|\\||>>|<<)?="
+        },
+        {
+          "name": "keyword.operator.comparison.fenom",
+          "match": "<>|><|>=|<=|==|===|!=|!==|<|>|<=|>="
+        },
+        {
+          "name": "keyword.operator.logic.fenom",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.bitwise.fenom",
+          "match": "&|\\||\\^"
+        },
+        {
+          "name": "keyword.operator.arithmetic.fenom",
+          "match": "\\+|-|\\*|\\/|%|\\^"
+        },
+        {
+          "name": "keyword.operator.bitwise.shift.fenom",
+          "match": ">>|<<"
+        },
+        {
+          "name": "punctuation.separator.key-value.fenom",
+          "match": "=>"
+        },
+        {
+          "name": "punctuation.separator.fenom",
+          "match": "[:;]"
+        },
+        {
+          "name": "punctuation.separator.array.fenom",
+          "match": ","
+        },
+        {
+          "name": "punctuation.brackets.fenom",
+          "match": "[\\[\\](){}]"
+        },
+        {
+          "name": "punctuation.separator.property.fenom",
+          "match": "\\."
+        },
+        {
+          "name": "text.whitespace.fenom",
+          "match": "\\s+"
+        }
+      ]
+    }
+  }
+}
